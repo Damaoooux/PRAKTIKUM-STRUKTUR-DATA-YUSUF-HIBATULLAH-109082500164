@@ -456,62 +456,420 @@ int main() {
 
     return 0;
 }
-
 ```
 
 ### Output Unguided 1 :
 
 ##### Output 1
-![Screenshot Output Unguided 1_1](https://github.com/(username github kalian)/(nama repository github kalian)/blob/main/(path folder menyimpan screenshot output)/(nama file screenshot output).png)
+![Screenshot Output Unguided 1_1](https://github.com/Damaoooux/PRAKTIKUM-STRUKTUR-DATA-YUSUF-HIBATULLAH-109082500164/blob/main/MODUL%206/UNGUIDED/SOAL1/output1.png)
 
-contoh :
-![Screenshot Output Unguided 1_1](https://github.com/DhimazHafizh/2311102151_Muhammad-Dhimas-Hafizh-Fathurrahman/blob/main/Pertemuan1_Modul1/Output-Unguided1-1.png)
+Program diawali dengan fungsi CreateList untuk membuat list kosong, kemudian menggunakan fungsi alokasi untuk membuat node baru yang menyimpan informasi kendaraan. Data kendaraan dimasukkan sebanyak empat kali melalui perulangan for, lalu ditambahkan ke bagian akhir list menggunakan fungsi insertLast. Setiap node memiliki pointer next dan prev yang memungkinkan akses data dalam dua arah. Selanjutnya, fungsi printInfo digunakan untuk menampilkan seluruh data kendaraan secara terbalik, dimulai dari node terakhir menuju node pertama menggunakan pointer prev. Program ini menunjukkan penerapan operasi dasar Doubly Linked List, khususnya penambahan data di akhir dan penelusuran data secara mundur.
 
-##### Output 2
-![Screenshot Output Unguided 1_2](https://github.com/(username github kalian)/(nama repository github kalian)/blob/main/(path folder menyimpan screenshot output)/(nama file screenshot output).png)
+### 2. Carilah elemen dengan nomor polisi D001 dengan membuat fungsi baru. fungsi findElm( L : List, x : infotype ) : address
 
-penjelasan unguided 1 
-
-### 2. (isi dengan soal unguided 2)
-
+#### Doublylist.h
 ```C++
-source code unguided 2
+#ifndef DOUBLYLIST_H
+#define DOUBLYLIST_H
+
+#include <iostream>
+#include <string>
+using namespace std;
+
+typedef struct {
+    string nopol;
+    string warna;
+    int thnbuat;
+} kendaraan;
+
+typedef kendaraan infotype;
+
+typedef struct ElmList *address;
+
+struct ElmList {
+    infotype info;
+    address next;
+    address prev;
+};
+
+struct List {
+    address First;
+    address Last;
+};
+
+
+void CreateList(List &L);
+address alokasi(infotype x);
+void dealokasi(address &P);
+void printInfo(List L);
+void insertLast(List &L, address P);
+
+address findElm(List L, infotype x);
+
+#endif
+
 ```
+#### Doublylist.cpp
+```C++
+#include "Doublylist.h"
+
+void CreateList(List &L) {
+    L.First = NULL;
+    L.Last = NULL;
+}
+
+address alokasi(infotype x) {
+    address P = new ElmList;
+
+    P->info = x;
+    P->next = NULL;
+    P->prev = NULL;
+
+    return P;
+}
+
+void dealokasi(address &P) {
+    delete P;
+    P = NULL;
+}
+
+void insertLast(List &L, address P) {
+    if (L.First == NULL) {
+        L.First = P;
+        L.Last = P;
+    } else {
+        P->prev = L.Last;
+        L.Last->next = P;
+        L.Last = P;
+    }
+}
+
+void printInfo(List L) {
+    address P = L.Last;
+
+    while (P != NULL) {
+        cout << "no polisi : " << P->info.nopol << endl;
+        cout << "warna     : " << P->info.warna << endl;
+        cout << "tahun     : " << P->info.thnbuat << endl;
+
+        P = P->prev;
+    }
+}
+
+
+address findElm(List L, infotype x) {
+    address P = L.First;
+
+    while (P != NULL) {
+        if (P->info.nopol == x.nopol) {
+            return P;
+        }
+        P = P->next;
+    }
+
+    return NULL;
+}
+```
+
+#### main.cpp
+```C++
+
+#include "Doublylist.h"
+
+int main() {
+    List L;
+    infotype x;
+    address P;
+
+    CreateList(L);
+
+    for (int i = 0; i < 4; i++) {
+        cout << "masukkan nomor polisi: ";
+        cin >> x.nopol;
+
+        cout << "masukkan warna kendaraan: ";
+        cin >> x.warna;
+
+        cout << "masukkan tahun kendaraan: ";
+        cin >> x.thnbuat;
+
+        P = alokasi(x);
+        insertLast(L, P);
+
+        cout << endl;
+    }
+
+    cout << "DATA LIST 1" << endl;
+    printInfo(L);
+
+    cout << endl;
+
+    cout << "masukkan nomor polisi yang dicari : ";
+    cin >> x.nopol;
+
+    P = findElm(L, x);
+
+    if (P != NULL) {
+        cout << "Nomor polisi : " << P->info.nopol << endl;
+        cout << "Warna        : " << P->info.warna << endl;
+        cout << "Tahun        : " << P->info.thnbuat << endl;
+    } else {
+        cout << "Data kendaraan tidak ditemukan" << endl;
+    }
+
+    return 0;
+}
+
+```
+
 ### Output Unguided 2 :
 
 ##### Output 1
-![Screenshot Output Unguided 2_1](https://github.com/(username github kalian)/(nama repository github kalian)/blob/main/(path folder menyimpan screenshot output)/(nama file screenshot output).png)
+![Screenshot Output Unguided 2_1](https://github.com/Damaoooux/PRAKTIKUM-STRUKTUR-DATA-YUSUF-HIBATULLAH-109082500164/blob/main/MODUL%206/UNGUIDED/SOAL2/output2.png)
 
-contoh :
-![Screenshot Output Unguided 2_1](https://github.com/DhimazHafizh/2311102151_Muhammad-Dhimas-Hafizh-Fathurrahman/blob/main/Pertemuan1_Modul1/Output-Unguided2-1.png)
+Program diawali dengan fungsi CreateList untuk membuat list kosong, kemudian pengguna memasukkan empat data kendaraan yang dialokasikan menggunakan fungsi alokasi dan ditambahkan ke akhir list melalui insertLast. Selanjutnya, fungsi printInfo menampilkan seluruh data kendaraan secara terbalik, dimulai dari node terakhir menuju node pertama menggunakan pointer prev. Program ini juga dilengkapi fungsi findElm untuk mencari kendaraan berdasarkan nomor polisi dengan menelusuri node dari awal menggunakan pointer next. Jika data ditemukan, program akan menampilkan informasi kendaraan tersebut, sedangkan jika tidak ditemukan, program akan menampilkan pesan bahwa data kendaraan tidak ditemukan
 
-##### Output 2
-![Screenshot Output Unguided 2_2](https://github.com/(username github kalian)/(nama repository github kalian)/blob/main/(path folder menyimpan screenshot output)/(nama file screenshot output).png)
+### 3. Hapus elemen dengan nomor polisi D003 dengan procedure delete.
 
-penjelasan unguided 2
-
-### 3. (isi dengan soal unguided 3)
-
+#### Doublylist.h
 ```C++
-source code unguided 3
+#ifndef DOUBLYLIST_H
+#define DOUBLYLIST_H
+
+#include <iostream>
+#include <string>
+using namespace std;
+
+typedef struct {
+    string nopol;
+    string warna;
+    int thnbuat;
+} kendaraan;
+
+typedef kendaraan infotype;
+
+typedef struct ElmList *address;
+
+struct ElmList {
+    infotype info;
+    address next;
+    address prev;
+};
+
+struct List {
+    address First;
+    address Last;
+};
+
+
+void CreateList(List &L);
+address alokasi(infotype x);
+void dealokasi(address &P);
+void printInfo(List L);
+void insertLast(List &L, address P);
+
+
+void deleteFirst(List &L, address &P);
+void deleteLast(List &L, address &P);
+void deleteAfter(address Prec, address &P);
+
+address findElm(List L, infotype x);
+
+#endif
 ```
+
+#### Doublylist.cpp
+```C++
+#include "Doublylist.h"
+
+void CreateList(List &L) {
+    L.First = NULL;
+    L.Last = NULL;
+}
+
+address alokasi(infotype x) {
+    address P = new ElmList;
+
+    P->info = x;
+    P->next = NULL;
+    P->prev = NULL;
+
+    return P;
+}
+
+void dealokasi(address &P) {
+    delete P;
+    P = NULL;
+}
+
+void insertLast(List &L, address P) {
+    if (L.First == NULL) {
+        L.First = P;
+        L.Last = P;
+    } else {
+        P->prev = L.Last;
+        L.Last->next = P;
+        L.Last = P;
+    }
+}
+
+void printInfo(List L) {
+    address P = L.Last;
+
+    while (P != NULL) {
+        cout << "no polisi : " << P->info.nopol << endl;
+        cout << "warna     : " << P->info.warna << endl;
+        cout << "tahun     : " << P->info.thnbuat << endl;
+
+        P = P->prev;
+    }
+}
+
+
+address findElm(List L, infotype x) {
+    address P = L.First;
+
+    while (P != NULL) {
+        if (P->info.nopol == x.nopol) {
+            return P;
+        }
+        P = P->next;
+    }
+
+    return NULL;
+}
+
+
+void deleteFirst(List &L, address &P) {
+    P = L.First;
+
+    if (P != NULL) {
+        if (L.First == L.Last) {
+            L.First = NULL;
+            L.Last = NULL;
+        } else {
+            L.First = P->next;
+            L.First->prev = NULL;
+        }
+
+        P->next = NULL;
+        P->prev = NULL;
+    }
+}
+
+
+void deleteLast(List &L, address &P) {
+    P = L.Last;
+
+    if (P != NULL) {
+        if (L.First == L.Last) {
+            L.First = NULL;
+            L.Last = NULL;
+        } else {
+            L.Last = P->prev;
+            L.Last->next = NULL;
+        }
+
+        P->next = NULL;
+        P->prev = NULL;
+    }
+}
+
+
+void deleteAfter(address Prec, address &P) {
+    P = NULL;
+
+    if (Prec != NULL && Prec->next != NULL) {
+        P = Prec->next;
+
+        Prec->next = P->next;
+
+        if (P->next != NULL) {
+            P->next->prev = Prec;
+        }
+
+        P->next = NULL;
+        P->prev = NULL;
+    }
+}
+```
+
+#### main.cpp
+```C++
+
+#include "Doublylist.h"
+
+int main() {
+    List L;
+    infotype x;
+    address P, Prec;
+
+    CreateList(L);
+
+    for (int i = 0; i < 4; i++) {
+        cout << "masukkan nomor polisi: ";
+        cin >> x.nopol;
+
+        cout << "masukkan warna kendaraan: ";
+        cin >> x.warna;
+
+        cout << "masukkan tahun kendaraan: ";
+        cin >> x.thnbuat;
+
+        P = alokasi(x);
+        insertLast(L, P);
+
+        cout << endl;
+    }
+
+    cout << "DATA LIST 1" << endl;
+    printInfo(L);
+
+    cout << endl;
+
+    cout << "Masukkan Nomor Polisi yang akan dihapus : ";
+    cin >> x.nopol;
+
+    P = findElm(L, x);
+
+    if (P != NULL) {
+        if (P == L.First) {
+            deleteFirst(L, P);
+        } else if (P == L.Last) {
+            deleteLast(L, P);
+        } else {
+            Prec = P->prev;
+            deleteAfter(Prec, P);
+        }
+
+        dealokasi(P);
+
+        cout << "Data dengan nomor polisi "
+             << x.nopol
+             << " berhasil dihapus." << endl;
+    } else {
+        cout << "Data kendaraan tidak ditemukan." << endl;
+    }
+
+    cout << endl;
+    cout << "DATA LIST 1" << endl;
+    printInfo(L);
+
+    return 0;
+}
+```
+
 ### Output Unguided 3 :
 
 ##### Output 1
-![Screenshot Output Unguided 3_1](https://github.com/(username github kalian)/(nama repository github kalian)/blob/main/(path folder menyimpan screenshot output)/(nama file screenshot output).png)
+![Screenshot Output Unguided 3_1](https://github.com/Damaoooux/PRAKTIKUM-STRUKTUR-DATA-YUSUF-HIBATULLAH-109082500164/blob/main/MODUL%206/UNGUIDED/SOAL3/OUTPUT3.png)
 
-contoh :
-![Screenshot Output Unguided 3_1](https://github.com/DhimazHafizh/2311102151_Muhammad-Dhimas-Hafizh-Fathurrahman/blob/main/Pertemuan1_Modul1/Output-Unguided3-1.png)
-
-##### Output 2
-![Screenshot Output Unguided 3_2](https://github.com/(username github kalian)/(nama repository github kalian)/blob/main/(path folder menyimpan screenshot output)/(nama file screenshot output).png)
-
-penjelasan unguided 3
+Program diawali dengan fungsi CreateList untuk membuat list kosong, kemudian pengguna memasukkan empat data kendaraan yang ditambahkan ke akhir list menggunakan fungsi insertLast. Selanjutnya, fungsi printInfo digunakan untuk menampilkan data secara terbalik dari node terakhir ke node pertama. Program juga dilengkapi fungsi findElm untuk mencari kendaraan berdasarkan nomor polisi yang dimasukkan pengguna. Jika data ditemukan, program akan menghapus node sesuai posisinya menggunakan deleteFirst untuk node pertama, deleteLast untuk node terakhir, atau deleteAfter untuk node di tengah. Setelah itu, fungsi dealokasi digunakan untuk membebaskan memori dari node yang dihapus. Terakhir, program menampilkan kembali daftar kendaraan untuk menunjukkan perubahan data setelah proses penghapusan.
 
 ## Kesimpulan
-...
+Berdasarkan praktikum yang telah dilakukan, dapat disimpulkan bahwa Doubly Linked List merupakan struktur data dinamis yang memungkinkan penyimpanan dan pengelolaan data secara fleksibel dengan menggunakan dua pointer, yaitu next dan prev. Kedua pointer tersebut memungkinkan proses penelusuran elemen dilakukan dalam dua arah, baik dari awal ke akhir maupun sebaliknya. Melalui implementasi menggunakan bahasa pemrograman C++, praktikan dapat memahami konsep Abstract Data Type (ADT) serta penggunaan pointer dalam menghubungkan setiap elemen pada linked list.
 
-## Referensi
-[1] Triase. (2020). Diktat Edisi Revisi : STRUKTUR DATA. Medan: UNIVERSTAS ISLAM NEGERI SUMATERA UTARA MEDAN. 
-<br>[2] Indahyati, Uce., Rahmawati Yunianita. (2020). "BUKU AJAR ALGORITMA DAN PEMROGRAMAN DALAM BAHASA C++". Sidoarjo: Umsida Press. Diakses pada 10 Maret 2024 melalui https://doi.org/10.21070/2020/978-623-6833-67-4.
-<br>...
+beberapa operasi dasar Doubly Linked List berhasil diimplementasikan, seperti CreateList(), alokasi(), insertLast(), printInfo(), findElm(), deleteFirst(), deleteLast(), dan deleteAfter(). Operasi tersebut digunakan untuk membuat list, menambahkan data kendaraan, menampilkan informasi, mencari kendaraan berdasarkan nomor polisi, serta menghapus elemen dari list. Proses penambahan dan penghapusan elemen dilakukan dengan memperbarui hubungan antar-pointer agar struktur list tetap terjaga.
+
+Secara keseluruhan, praktikum ini memberikan pemahaman mengenai cara kerja Doubly Linked List dalam mengelola data secara dinamis. Selain itu, praktikan dapat memahami pentingnya pengelolaan memori dan ketelitian dalam penggunaan pointer untuk mencegah kesalahan pada struktur data.
+
