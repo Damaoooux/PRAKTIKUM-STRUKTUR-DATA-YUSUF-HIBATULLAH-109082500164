@@ -645,6 +645,9 @@ int main() {
 }
 ```
 
+#### Output Unguided 1 :
+![Screenshot Output Unguided 1_1](https://github.com/Damaoooux/PRAKTIKUM-STRUKTUR-DATA-YUSUF-HIBATULLAH-109082500164/blob/main/MODUL%2010/Unguided/soal%201/output1.png)
+
 Program ini mengimplementasikan ADT *Binary Search Tree* (BST) menggunakan *linked list* yang dibagi menjadi tiga file, yaitu `bstree.h`, `bstree.cpp`, dan `main.cpp`. File `bstree.h` mendefinisikan tipe `infotype` sebagai `int`, pointer `address` ke `struct Node` yang memiliki komponen `info`, `left`, dan `right`, serta mendeklarasikan fungsi `alokasi()`, `insertNode()`, `findNode()`, dan `printInorder()`. Pada `bstree.cpp`, fungsi `alokasi()` membuat *node* baru dengan nilai `x` dan pointer anak bernilai `Nil`. Prosedur `insertNode()` menyisipkan nilai secara rekursif ke *subtree* kiri jika `x < root->info` atau ke *subtree* kanan jika `x > root->info` (nilai duplikat diabaikan karena tidak ada cabang `else` untuk `x == root->info`). Fungsi `findNode()` mencari *node* secara rekursif berdasarkan nilai `x`, sedangkan `printInorder()` menampilkan isi tree secara *In-Order* (*left - root - right*). Pada `main.cpp`, program menginisialisasi `root = Nil`, menyisipkan nilai `1, 2, 6, 4, 5, 3, 6, 7`, lalu mencetak hasil *traversal In-Order*.
 
 ### 2. Buatlah fungsi untuk menghitung jumlah node dengan fungsi berikut. (fungsi hitungJumlahNode, hitungTotalInfo, hitungKedalaman)
@@ -778,6 +781,9 @@ int main() {
     return 0;
 }
 ```
+
+#### Output Unguided 2 :
+![Screenshot Output Unguided 2_1](https://github.com/Damaoooux/PRAKTIKUM-STRUKTUR-DATA-YUSUF-HIBATULLAH-109082500164/blob/main/MODUL%2010/Unguided/soal%202/output2.png)
 
 Program ini merupakan pengembangan dari soal 1 dengan menambahkan tiga fungsi rekursif pada `bstree.h` dan `bstree.cpp`. Fungsi `hitungJumlahNode(address root)` mengembalikan `0` apabila `root == Nil`, dan menjumlahkan `1` ditambah jumlah *node* pada *subtree* kiri dan kanan. Fungsi `hitungTotalInfo(address root, int start)` menjumlahkan seluruh nilai `info` pada setiap *node* di tree bersama nilai awal `start` (bernilai default `0`). Sementara itu, fungsi `hitungKedalaman(address root, int start)` menelusuri kedalaman *subtree* kiri dan kanan secara rekursif dengan menambah `start + 1` pada setiap level, lalu mengembalikan nilai maksimum antara kedalaman kiri dan kanan. Pada `main.cpp`, setelah menyisipkan data yang sama dengan soal 1, program menampilkan hasil `printInorder(root)` diikuti nilai kedalaman, jumlah *node*, dan total `info`.
 
@@ -940,6 +946,9 @@ int main() {
     return 0;
 }
 ```
+
+#### Output Unguided 3 :
+![Screenshot Output Unguided 3_1](https://github.com/Damaoooux/PRAKTIKUM-STRUKTUR-DATA-YUSUF-HIBATULLAH-109082500164/blob/main/MODUL%2010/Unguided/soal%203/output3.png)
 
 Program ini menambahkan dua prosedur *traversal* baru pada `bstree.h` dan `bstree.cpp`, yaitu `printPreorder()` dan `printPostorder()`. Prosedur `printPreorder()` mencetak `root->info` terlebih dahulu sebelum menelusuri *subtree* kiri dan kanan secara rekursif (*Root - Left - Right*). Sebaliknya, `printPostorder()` menelusuri *subtree* kiri dan kanan terlebih dahulu secara rekursif sebelum mencetak `root->info` (*Left - Right - Root*). Pada `main.cpp`, tree dibentuk dengan menyisipkan data secara berurutan yaitu `6, 4, 7, 2, 5, 1, 3`, kemudian ditampilkan menggunakan ketiga metode *traversal*: `printInorder(root)`, `printPreorder(root)`, dan `printPostorder(root)`.
 
