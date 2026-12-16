@@ -1494,7 +1494,7 @@ int main() {
 
 ### Output Unguided 1 :
 
-![Screenshot Output Unguided 1_1](https://github.com/Damaoooux/PRAKTIKUM-STRUKTUR-DATA-YUSUF-HIBATULLAH-109082500164/blob/main/MODUL%2011/UNGUIDED/SOAL1/output.png)
+![Screenshot Output Unguided 1_1](https://github.com/Damaoooux/PRAKTIKUM-STRUKTUR-DATA-YUSUF-HIBATULLAH-109082500164/blob/main/MODUL%2013/UNGUIDED/SOAL1/output.png)
 
 Program Unguided 1 menggunakan `listinduk` untuk menyimpan node parent dan `listanak` untuk menyimpan child di dalam parent tertentu. Pada awal program dibuat list kosong, kemudian node induk 2 dimasukkan dengan `insertLast()`, node 1 dengan `insertFirst()`, node 4 dengan `insertLast()`, dan node 3 setelah node 2. Hasilnya adalah urutan induk 1, 2, 3, 4.
 
@@ -1821,10 +1821,10 @@ int main()
 ### Output Unguided 2 :
 
 ##### Output 1
-![Screenshot Output Unguided 2_1](https://github.com/Damaoooux/PRAKTIKUM-STRUKTUR-DATA-YUSUF-HIBATULLAH-109082500164/blob/main/MODUL%2011/UNGUIDED/SOAL2/output1.0.png)
+![Screenshot Output Unguided 2_1](https://github.com/Damaoooux/PRAKTIKUM-STRUKTUR-DATA-YUSUF-HIBATULLAH-109082500164/blob/main/MODUL%2013/UNGUIDED/SOAL2/output1.0.png)
 
 ##### Output 2
-![Screenshot Output Unguided 2_2](https://github.com/Damaoooux/PRAKTIKUM-STRUKTUR-DATA-YUSUF-HIBATULLAH-109082500164/blob/main/MODUL%2011/UNGUIDED/SOAL2/output1.1.png)
+![Screenshot Output Unguided 2_2](https://github.com/Damaoooux/PRAKTIKUM-STRUKTUR-DATA-YUSUF-HIBATULLAH-109082500164/blob/main/MODUL%2013/UNGUIDED/SOAL2/output1.1.png)
 
 Program Unguided 2 membentuk circular list mahasiswa dengan `First` sebagai penunjuk elemen pertama. Data Danu dimasukkan menggunakan `insertFirst()`, kemudian Fahmi dengan `insertLast()`, Bobi dan Ali dengan `insertFirst()`, serta Gita dengan `insertLast()`. Data Cindi, Hilmi, dan Eli disisipkan setelah mahasiswa dengan NIM tertentu menggunakan `insertAfter()`.
 
