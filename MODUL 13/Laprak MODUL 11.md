@@ -1,4 +1,4 @@
-# <h1 align="center">Laporan Praktikum Modul 13 - MULTI LINKED LIST DAN CIRCULAR LINKED LIST</h1>
+# <h1 align="center">Laporan Praktikum Modul 13 - MULTI LINKED LIST</h1>
 <p align="center">YUSUF HIBATULLAH - 109082500164</p>
 
 ## Dasar Teori
