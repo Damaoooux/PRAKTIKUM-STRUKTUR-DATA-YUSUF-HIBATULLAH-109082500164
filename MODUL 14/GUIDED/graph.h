@@ -26,13 +26,13 @@ struct Graph{
 void CreateGraph(Graph &G);
 adrNode AlokasiNode(infoGraph data);
 adrEdge AlokasiEdge(adrNode nodeTujuan);
-void insertNode(Graph &G, infoGraph data);
-adrNoide FindNode(Graph G, infoGraph data);
+void InsertNode(Graph &G, infoGraph data);
+adrNode FindNode(Graph G, infoGraph data);
 void ConnectNode(Graph &G, infoGraph info1, infoGraph info2);
 void DisconnectNode(adrNode Node1, adrNode Node2);
 void DeleteNode(Graph &G, infoGraph X);
 void PrintInfoGraph(Graph G);
 void ResetVisited(Graph &G);
-void printBFS(Graph G, infoGraph startinfo);
-void printDFS(Graph G, infoGraph startinfo);
+void PrintBFS(Graph G, infoGraph startinfo);
+void PrintDFS(Graph G, infoGraph startinfo);
 #endif
