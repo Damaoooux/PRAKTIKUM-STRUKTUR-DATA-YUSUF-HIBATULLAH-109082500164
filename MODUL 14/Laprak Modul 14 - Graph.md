@@ -284,7 +284,7 @@ Program Guided membuat graph tidak berarah dengan enam node, yaitu A sampai F. `
 
 ## Unguided 
 
-### 1. Buatlah graph sesuai gambar dengan menggunakan adjacency list.
+### 1. Buatlah graph sesuai gambar.
 
 #### graph.h
 
@@ -363,7 +363,7 @@ int main() {
 
 Program ini membuat graph tidak berarah dengan node A sampai H. `ConnectNode()` membuat edge dari kedua arah, sedangkan `PrintInfoGraph()` menampilkan adjacency list setiap node. Hasilnya menunjukkan hubungan antar-node sesuai graph yang dibentuk.
 
-### 2. Buatlah fungsi untuk melakukan traversal DFS pada graph.
+### 2. Buatlah prosedur untuk menampilkan hasil penelusuran DFS.  
 
 #### graph.h
 
@@ -439,7 +439,7 @@ int main() {
 
 Fungsi `PrintDFS()` menandai node yang dikunjungi melalui atribut `visited`, mencetak informasinya, lalu menelusuri setiap edge secara rekursif. Pengecekan `visited` mencegah traversal mengunjungi node yang sama berulang kali. DFS dari node A menghasilkan urutan A, B, D, H, E, F, C, dan G.
 
-### 3. Buatlah fungsi untuk melakukan traversal DFS dan BFS pada graph.
+### 3. Buatlah prosedur untuk menampilkan hasil penelusuran BFS. 
 
 #### graph.h
 
